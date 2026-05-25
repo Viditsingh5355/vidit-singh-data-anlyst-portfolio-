@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vidit Singh — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f0f6ff;
+  --bg2:      #e6f0fc;
+  --bg3:      #dce9f8;
+  --surface:  #ffffff;
+  --blue:     #1a5fb4;
+  --blue-mid: #2d74d0;
+  --blue-lt:  #5b9bd5;
+  --blue-pale:#c2d8f5;
+  --blue-xlt: #e8f1fc;
+  --ink:      #0d1b2e;
+  --ink2:     #2c3e55;
+  --ink3:     #5a7188;
+  --accent:   #0ea5e9;
+  --accent2:  #06b6d4;
+  --line:     rgba(26,95,180,0.12);
+  --line2:    rgba(26,95,180,0.07);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Syne',sans-serif;
+  font-weight:400;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* ── BACKGROUND PATTERN ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(45,116,208,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 85% 70%, rgba(14,165,233,0.07) 0%, transparent 50%),
+    linear-gradient(rgba(26,95,180,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,95,180,0.04) 1px, transparent 1px);
+  background-size:100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  pointer-events:none;z-index:0;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 4rem;
+  background:rgba(240,246,255,0.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-logo{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.75rem;letter-spacing:0.14em;
+  color:var(--blue);text-decoration:none;font-weight:500;
+}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{
+  font-family:'JetBrains Mono',monospace;font-size:0.68rem;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--ink3);text-decoration:none;transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--blue);}
+
+/* ── SECTION BASE ── */
+section{position:relative;z-index:2;}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1.1fr;
+  align-items:center;padding:0 4rem;gap:3rem;
+}
+.hero-left{padding-top:5rem;}
+.hero-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--blue-mid);margin-bottom:1.25rem;
+  display:flex;align-items:center;gap:0.75rem;
+}
+.hero-tag::before{content:'';width:2rem;height:1px;background:var(--blue-mid);}
+h1.hero-name{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(3.5rem,5.5vw,5.5rem);
+  font-weight:400;line-height:1.0;letter-spacing:-0.01em;
+  color:var(--ink);margin-bottom:0.1rem;
+}
+h1.hero-name em{font-style:italic;color:var(--blue);}
+.hero-desc{
+  font-size:0.97rem;color:var(--ink3);
+  max-width:400px;margin:1.5rem 0 2.5rem;line-height:1.85;font-weight:400;
+}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:var(--blue);color:#fff;
+  font-family:'JetBrains Mono',monospace;font-size:0.7rem;
+  letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;
+  padding:0.8rem 1.75rem;border:none;cursor:pointer;
+  border-radius:2px;transition:background 0.2s,transform 0.2s;
+}
+.btn-primary:hover{background:var(--blue-mid);transform:translateY(-1px);}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:transparent;color:var(--blue);
+  font-family:'JetBrains Mono',monospace;font-size:0.7rem;
+  letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;
+  padding:0.8rem 1.75rem;border:1.5px solid var(--blue-pale);
+  border-radius:2px;transition:border-color 0.2s,background 0.2s;
+}
+.btn-outline:hover{border-color:var(--blue);background:var(--blue-xlt);}
+
+/* ── HERO RIGHT: DASHBOARD VISUAL ── */
+.hero-visual{
+  padding-top:5rem;
+  display:flex;flex-direction:column;gap:1rem;
+}
+.vis-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:1.25rem 1.5rem;
+  box-shadow:0 2px 20px rgba(26,95,180,0.06);
+}
+.vis-card-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1rem;
+}
+.vis-card-title{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--blue-lt);
+}
+.vis-card-badge{
+  font-family:'JetBrains Mono',monospace;font-size:0.58rem;
+  background:var(--blue-xlt);color:var(--blue);
+  padding:0.2rem 0.5rem;border-radius:3px;letter-spacing:0.06em;
+}
+.vis-row{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
+
+/* ── STATS BAR ── */
+.stats-bar{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:2.5rem 4rem;background:var(--surface);
+}
+.stat-item{padding:0 2rem;border-right:1px solid var(--line);}
+.stat-item:first-child{padding-left:0;}
+.stat-item:last-child{border-right:none;}
+.stat-num{
+  font-family:'Instrument Serif',serif;
+  font-size:2.8rem;font-weight:400;color:var(--blue);
+  line-height:1;margin-bottom:0.4rem;
+}
+.stat-label{
+  font-family:'JetBrains Mono',monospace;font-size:0.64rem;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);
+}
+
+/* ── SECTION HEADERS ── */
+.section-header{display:flex;align-items:baseline;gap:1.25rem;margin-bottom:3rem;}
+.section-num{
+  font-family:'JetBrains Mono',monospace;font-size:0.65rem;
+  color:var(--blue-lt);letter-spacing:0.12em;
+}
+.section-title{
+  font-family:'Instrument Serif',serif;font-size:2.4rem;
+  font-weight:400;color:var(--ink);
+}
+.section-line{flex:1;height:1px;background:var(--line);margin-left:0.75rem;}
+
+/* ── ABOUT ── */
+.about{padding:6rem 4rem;background:var(--bg2);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.about-text p{color:var(--ink3);font-size:0.97rem;line-height:1.9;margin-bottom:1.25rem;}
+.about-text p strong{color:var(--ink);font-weight:600;}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
+.skill-card{
+  background:var(--surface);border:1px solid var(--line);
+  padding:1.1rem 1.25rem;border-radius:8px;transition:border-color 0.2s,box-shadow 0.2s;
+}
+.skill-card:hover{border-color:var(--blue-pale);box-shadow:0 4px 16px rgba(26,95,180,0.08);}
+.skill-cat{
+  font-family:'JetBrains Mono',monospace;font-size:0.6rem;
+  letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);margin-bottom:0.5rem;
+}
+.skill-items{font-size:0.82rem;color:var(--ink3);line-height:1.7;}
+
+/* ── DATA VIZ SECTION ── */
+.dataviz-section{padding:6rem 4rem;background:var(--surface);}
+.dataviz-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;}
+.dataviz-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.dv-card{
+  background:var(--bg);border:1px solid var(--line);
+  border-radius:10px;padding:1.5rem;
+  transition:box-shadow 0.25s,transform 0.25s;
+}
+.dv-card:hover{box-shadow:0 8px 32px rgba(26,95,180,0.1);transform:translateY(-2px);}
+.dv-label{
+  font-family:'JetBrains Mono',monospace;font-size:0.62rem;
+  letter-spacing:0.12em;text-transform:uppercase;color:var(--blue-lt);
+  margin-bottom:0.35rem;
+}
+.dv-title{font-size:0.92rem;font-weight:600;color:var(--ink);margin-bottom:1rem;line-height:1.3;}
+
+/* ── EXPERIENCE ── */
+.experience{padding:6rem 4rem;background:var(--bg2);}
+.exp-card{
+  display:grid;grid-template-columns:200px 1fr;gap:3rem;
+  padding:2.5rem 0;border-bottom:1px solid var(--line);
+}
+.exp-card:last-child{border-bottom:none;}
+.exp-period{
+  font-family:'JetBrains Mono',monospace;font-size:0.66rem;
+  color:var(--blue);letter-spacing:0.1em;margin-bottom:0.4rem;
+}
+.exp-company{font-size:0.82rem;color:var(--ink3);line-height:1.5;}
+.exp-role{
+  font-family:'Instrument Serif',serif;font-size:1.45rem;
+  font-weight:400;color:var(--ink);margin-bottom:1rem;
+}
+.exp-bullets{list-style:none;}
+.exp-bullets li{
+  font-size:0.88rem;color:var(--ink3);line-height:1.75;
+  margin-bottom:0.55rem;padding-left:1.25rem;position:relative;
+}
+.exp-bullets li::before{
+  content:'›';position:absolute;left:0;
+  color:var(--blue-mid);font-size:1rem;
+}
+.exp-bullets li strong{color:var(--ink);font-weight:600;}
+
+/* ── PROJECTS ── */
+.projects{padding:6rem 4rem;background:var(--surface);}
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--line);}
+.project-card{
+  background:var(--surface);padding:2.5rem;
+  transition:background 0.25s;position:relative;overflow:hidden;
+}
+.project-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:3px;background:var(--blue);
+  transform:scaleX(0);transform-origin:left;transition:transform 0.35s ease;
+}
+.project-card:hover{background:var(--bg-xlt,var(--blue-xlt));}
+.project-card:hover::after{transform:scaleX(1);}
+.project-num{
+  font-family:'JetBrains Mono',monospace;font-size:0.6rem;
+  color:var(--ink3);letter-spacing:0.1em;margin-bottom:1.25rem;
+}
+.project-title{
+  font-family:'Instrument Serif',serif;font-size:1.5rem;
+  font-weight:400;color:var(--ink);margin-bottom:0.75rem;
+}
+.project-desc{font-size:0.87rem;color:var(--ink3);line-height:1.8;margin-bottom:1.5rem;}
+.project-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.tag{
+  font-family:'JetBrains Mono',monospace;font-size:0.58rem;
+  letter-spacing:0.06em;color:var(--blue);
+  border:1px solid var(--blue-pale);padding:0.25rem 0.6rem;
+  background:var(--blue-xlt);border-radius:2px;
+}
+
+/* ── CERTS ── */
+.certs{padding:6rem 4rem;background:var(--bg2);}
+.certs-row{display:flex;gap:1.25rem;flex-wrap:wrap;}
+.cert-item{
+  flex:1;min-width:220px;background:var(--surface);
+  border:1px solid var(--line);padding:1.4rem 1.6rem;
+  display:flex;align-items:flex-start;gap:1rem;
+  border-radius:8px;transition:border-color 0.2s,box-shadow 0.2s;
+}
+.cert-item:hover{border-color:var(--blue-pale);box-shadow:0 4px 16px rgba(26,95,180,0.07);}
+.cert-icon{
+  width:36px;height:36px;background:var(--blue-xlt);
+  border:1px solid var(--blue-pale);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;border-radius:6px;
+  font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--blue);font-weight:500;
+}
+.cert-name{font-size:0.88rem;color:var(--ink);font-weight:500;margin-bottom:0.25rem;line-height:1.4;}
+.cert-issuer{
+  font-family:'JetBrains Mono',monospace;font-size:0.6rem;
+  letter-spacing:0.08em;color:var(--blue-lt);
+}
+
+/* ── CONTACT ── */
+.contact{
+  padding:6rem 4rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+  background:var(--blue);
+}
+.contact-headline{
+  font-family:'Instrument Serif',serif;
+  font-size:3rem;font-weight:400;line-height:1.1;
+  color:#fff;margin-bottom:1.25rem;
+}
+.contact-headline em{font-style:italic;color:var(--blue-pale);}
+.contact-sub{color:rgba(255,255,255,0.65);font-size:0.95rem;line-height:1.8;}
+.contact-links{display:flex;flex-direction:column;gap:0.75rem;}
+.contact-link{
+  display:flex;align-items:center;gap:1.25rem;
+  padding:1.1rem 1.4rem;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  text-decoration:none;color:#fff;
+  border-radius:6px;transition:background 0.2s,border-color 0.2s;
+}
+.contact-link:hover{background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);}
+.contact-link-label{
+  font-family:'JetBrains Mono',monospace;font-size:0.6rem;
+  color:var(--blue-pale);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.15rem;
+}
+.contact-link-val{font-size:0.86rem;color:rgba(255,255,255,0.8);}
+.contact-link-arrow{margin-left:auto;color:var(--blue-pale);font-size:0.9rem;transition:transform 0.2s;}
+.contact-link:hover .contact-link-arrow{transform:translateX(4px);}
+
+/* ── FOOTER ── */
+footer{
+  padding:1.5rem 4rem;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--surface);position:relative;z-index:2;
+}
+footer p{
+  font-family:'JetBrains Mono',monospace;font-size:0.63rem;
+  color:var(--ink3);letter-spacing:0.07em;
+}
+
+/* ── ANIMATIONS ── */
+.fade-in{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+/* ── DATASET TABLE VISUAL ── */
+.dataset-table{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;}
+.dataset-table th{
+  font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--blue-lt);padding:0.4rem 0.6rem;border-bottom:1px solid var(--line);
+  text-align:left;font-weight:500;
+}
+.dataset-table td{
+  font-size:0.7rem;padding:0.35rem 0.6rem;color:var(--ink3);
+  border-bottom:1px solid var(--line2);
+}
+.dataset-table tr:last-child td{border-bottom:none;}
+.dataset-table .num{color:var(--blue-mid);font-weight:500;}
+.dataset-table .pos{color:#16a34a;}
+.dataset-table .neg{color:#dc2626;}
+.dataset-table .neutral{color:var(--ink3);}
+
+/* ── METRIC PILL ── */
+.metric-row{display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.75rem;}
+.metric-pill{
+  background:var(--blue-xlt);border:1px solid var(--blue-pale);
+  border-radius:3px;padding:0.3rem 0.65rem;
+  font-family:'JetBrains Mono',monospace;font-size:0.62rem;
+  color:var(--blue);letter-spacing:0.06em;
+}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .hero{grid-template-columns:1fr;padding:6rem 1.5rem 3rem;}
+  .hero-visual{display:none;}
+  .stats-bar{padding:2rem 1.5rem;grid-template-columns:1fr;gap:1.5rem;}
+  .stat-item{border-right:none;border-bottom:1px solid var(--line);padding:0 0 1.5rem;}
+  .stat-item:last-child{border-bottom:none;padding-bottom:0;}
+  .about,.experience,.projects,.dataviz-section,.certs{padding:4rem 1.5rem;}
+  .contact{padding:4rem 1.5rem;grid-template-columns:1fr;}
+  .about-grid,.projects-grid,.dataviz-grid,.dataviz-grid-3{grid-template-columns:1fr;}
+  .exp-card{grid-template-columns:1fr;gap:0.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">VS // Data Analyst</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#dataviz">Analytics</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left fade-in">
+    <div class="hero-tag">BCA Student &amp; Data Analyst</div>
+    <h1 class="hero-name">Vidit<br><em>Singh</em></h1>
+    <p class="hero-desc">Transforming raw datasets into actionable insights. Specialising in healthcare analytics, EDA, and interactive dashboards with Python, SQL, and Power BI.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects →</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <!-- HERO RIGHT: Mini dashboard -->
+  <div class="hero-visual fade-in">
+    <!-- Bar chart card -->
+    <div class="vis-card">
+      <div class="vis-card-header">
+        <span class="vis-card-title">Patient Recovery Rate — 2024 Q2</span>
+        <span class="vis-card-badge">Healthcare</span>
+      </div>
+      <svg viewBox="0 0 440 130" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2d74d0"/>
+            <stop offset="100%" stop-color="#5b9bd5" stop-opacity="0.7"/>
+          </linearGradient>
+          <linearGradient id="barGrad2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0ea5e9"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.7"/>
+          </linearGradient>
+        </defs>
+        <!-- Grid lines -->
+        <line x1="40" y1="10" x2="40" y2="100" stroke="#c2d8f5" stroke-width="0.5"/>
+        <line x1="40" y1="100" x2="430" y2="100" stroke="#c2d8f5" stroke-width="0.5"/>
+        <line x1="40" y1="75" x2="430" y2="75" stroke="#e8f1fc" stroke-width="0.5" stroke-dasharray="3 3"/>
+        <line x1="40" y1="50" x2="430" y2="50" stroke="#e8f1fc" stroke-width="0.5" stroke-dasharray="3 3"/>
+        <line x1="40" y1="25" x2="430" y2="25" stroke="#e8f1fc" stroke-width="0.5" stroke-dasharray="3 3"/>
+        <!-- Y labels -->
+        <text x="32" y="103" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8" fill="#5a7188">0</text>
+        <text x="32" y="78" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8" fill="#5a7188">25</text>
+        <text x="32" y="53" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8" fill="#5a7188">50</text>
+        <text x="32" y="28" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8" fill="#5a7188">75</text>
+        <!-- Bars: months Apr–Sep, recovery % -->
+        <!-- Apr: 68% -->
+        <rect x="55"  y="32" width="38" height="68" rx="2" fill="url(#barGrad)" opacity="0.8"/>
+        <text x="74"  y="28" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#2d74d0">68%</text>
+        <text x="74"  y="113" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#5a7188">Apr</text>
+        <!-- May: 73% -->
+        <rect x="112" y="27" width="38" height="73" rx="2" fill="url(#barGrad)" opacity="0.85"/>
+        <text x="131" y="23" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#2d74d0">73%</text>
+        <text x="131" y="113" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#5a7188">May</text>
+        <!-- Jun: 79% -->
+        <rect x="169" y="21" width="38" height="79" rx="2" fill="url(#barGrad2)"/>
+        <text x="188" y="17" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#0ea5e9">79%</text>
+        <text x="188" y="113" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#5a7188">Jun</text>
+        <!-- Jul: 82% -->
+        <rect x="226" y="18" width="38" height="82" rx="2" fill="url(#barGrad2)"/>
+        <text x="245" y="14" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#0ea5e9">82%</text>
+        <text x="245" y="113" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#5a7188">Jul</text>
+        <!-- Aug: 85% -->
+        <rect x="283" y="15" width="38" height="85" rx="2" fill="url(#barGrad2)"/>
+        <text x="302" y="11" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#0ea5e9">85%</text>
+        <text x="302" y="113" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#5a7188">Aug</text>
+        <!-- Sep: 81% -->
+        <rect x="340" y="19" width="38" height="81" rx="2" fill="url(#barGrad)" opacity="0.85"/>
+        <text x="359" y="15" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#2d74d0">81%</text>
+        <text x="359" y="113" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#5a7188">Sep</text>
+        <!-- Trend line -->
+        <polyline points="74,32 131,27 188,21 245,18 302,15 359,19" fill="none" stroke="#0d1b2e" stroke-width="1" stroke-dasharray="3 3" opacity="0.25"/>
+      </svg>
+    </div>
+
+    <!-- 2-up: mini dataset + scatter -->
+    <div class="vis-row">
+      <div class="vis-card">
+        <div class="vis-card-header">
+          <span class="vis-card-title">Dataset Sample</span>
+          <span class="vis-card-badge">5,000 rows</span>
+        </div>
+        <table class="dataset-table">
+          <thead>
+            <tr><th>Patient</th><th>Age</th><th>Recovery</th><th>Δ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="neutral">PT-1042</td><td class="num">34</td><td class="num">92%</td><td class="pos">↑4.2</td></tr>
+            <tr><td class="neutral">PT-1087</td><td class="num">58</td><td class="num">74%</td><td class="neg">↓1.1</td></tr>
+            <tr><td class="neutral">PT-1103</td><td class="num">27</td><td class="num">98%</td><td class="pos">↑8.7</td></tr>
+            <tr><td class="neutral">PT-1211</td><td class="num">45</td><td class="num">81%</td><td class="pos">↑2.3</td></tr>
+            <tr><td class="neutral">PT-1356</td><td class="num">62</td><td class="num">67%</td><td class="neg">↓3.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="vis-card">
+        <div class="vis-card-header">
+          <span class="vis-card-title">Infection Rate Trend</span>
+          <span class="vis-card-badge">Asia</span>
+        </div>
+        <svg viewBox="0 0 180 100" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <!-- area chart -->
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <line x1="20" y1="10" x2="20" y2="80" stroke="#c2d8f5" stroke-width="0.5"/>
+          <line x1="20" y1="80" x2="170" y2="80" stroke="#c2d8f5" stroke-width="0.5"/>
+          <line x1="20" y1="55" x2="170" y2="55" stroke="#e8f1fc" stroke-width="0.5" stroke-dasharray="3 3"/>
+          <line x1="20" y1="30" x2="170" y2="30" stroke="#e8f1fc" stroke-width="0.5" stroke-dasharray="3 3"/>
+          <!-- area fill -->
+          <polygon points="20,70 42,58 64,62 86,42 108,35 130,44 152,30 170,38 170,80 20,80" fill="url(#areaGrad)"/>
+          <!-- line -->
+          <polyline points="20,70 42,58 64,62 86,42 108,35 130,44 152,30 170,38" fill="none" stroke="#0ea5e9" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- dots -->
+          <circle cx="20" cy="70" r="2.5" fill="#0ea5e9"/>
+          <circle cx="86" cy="42" r="2.5" fill="#0ea5e9"/>
+          <circle cx="152" cy="30" r="2.5" fill="#0ea5e9"/>
+          <circle cx="170" cy="38" r="2.5" fill="#0ea5e9"/>
+          <!-- x labels -->
+          <text x="20" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="#5a7188">Q1</text>
+          <text x="86" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="#5a7188">Q2</text>
+          <text x="152" y="90" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="#5a7188">Q3</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar fade-in">
+  <div class="stat-item">
+    <div class="stat-num">5K+</div>
+    <div class="stat-label">Healthcare Records Processed</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">50K</div>
+    <div class="stat-label">COVID Dataset Records Analyzed</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">40%</div>
+    <div class="stat-label">Reporting Clarity Improvement</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-header fade-in">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>I'm a <strong>BCA student at JECRC University, Jaipur</strong> (2023–2026) with hands-on experience in data cleaning, exploratory data analysis, and healthcare analytics — turning messy data into clear stories that drive smarter decisions.</p>
+      <p>During my internship at <strong>NSDC Yuva Intern</strong>, I processed 5,000+ patient records, built Power BI dashboards, and improved non-technical reporting clarity by 40% by developing structured analytical frameworks.</p>
+      <p>Certified by <strong>Google</strong> in both Data Analytics and Business Analysis. Passionate about statistical storytelling and data-driven decision making.</p>
+    </div>
+    <div class="skills-grid fade-in">
+      <div class="skill-card">
+        <div class="skill-cat">Programming</div>
+        <div class="skill-items">Python · SQL<br>JavaScript · HTML5</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">Analytics Tools</div>
+        <div class="skill-items">Power BI · Excel<br>Pandas · NumPy</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">Core Skills</div>
+        <div class="skill-items">EDA · Data Cleaning<br>Dashboard Dev</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat">Domain</div>
+        <div class="skill-items">Healthcare Analytics<br>Statistical Analysis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA VIZ / ANALYTICS SHOWCASE -->
+<section class="dataviz-section" id="dataviz">
+  <div class="section-header fade-in">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Analytics Work</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Row 1: 2 cards -->
+  <div class="dataviz-grid fade-in">
+
+    <!-- Grouped bar chart: COVID regional comparison -->
+    <div class="dv-card">
+      <div class="dv-label">COVID-19 Analysis</div>
+      <div class="dv-title">Regional Infection vs Recovery Rates — Asia</div>
+      <svg viewBox="0 0 380 160" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a5fb4"/>
+            <stop offset="100%" stop-color="#2d74d0" stop-opacity="0.7"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0ea5e9"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.7"/>
+          </linearGradient>
+        </defs>
+        <line x1="44" y1="10" x2="44" y2="120" stroke="#c2d8f5" stroke-width="0.5"/>
+        <line x1="44" y1="120" x2="374" y2="120" stroke="#c2d8f5" stroke-width="0.5"/>
+        <line x1="44" y1="90" x2="374" y2="90" stroke="#e8f1fc" stroke-width="0.5" stroke-dasharray="3 3"/>
+        <line x1="44" y1="60" x2="374" y2="60" stroke="#e8f1fc" stroke-width="0.5" stroke-dasharray="3 3"/>
+        <line x1="44" y1="30" x2="374" y2="30" stroke="#e8f1fc" stroke-width="0.5" stroke-dasharray="3 3"/>
+        <text x="38" y="123" text-anchor="end" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188">0</text>
+        <text x="38" y="93" text-anchor="end" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188">25</text>
+        <text x="38" y="63" text-anchor="end" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188">50</text>
+        <text x="38" y="33" text-anchor="end" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188">75</text>
+        <!-- India -->
+        <rect x="56" y="38" width="20" height="82" rx="2" fill="url(#g1)"/>
+        <rect x="78" y="52" width="20" height="68" rx="2" fill="url(#g2)"/>
+        <text x="77" y="135" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188">India</text>
+        <!-- China -->
+        <rect x="116" y="30" width="20" height="90" rx="2" fill="url(#g1)"/>
+        <rect x="138" y="45" width="20" height="75" rx="2" fill="url(#g2)"/>
+        <text x="137" y="135" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188">China</text>
+        <!-- Japan -->
+        <rect x="176" y="42" width="20" height="78" rx="2" fill="url(#g1)"/>
+        <rect x="198" y="28" width="20" height="92" rx="2" fill="url(#g2)"/>
+        <text x="197" y="135" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188">Japan</text>
+        <!-- S.Korea -->
+        <rect x="236" y="50" width="20" height="70" rx="2" fill="url(#g1)"/>
+        <rect x="258" y="35" width="20" height="85" rx="2" fill="url(#g2)"/>
+        <text x="257" y="135" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188">S.Korea</text>
+        <!-- Thailand -->
+        <rect x="296" y="55" width="20" height="65" rx="2" fill="url(#g1)"/>
+        <rect x="318" y="42" width="20" height="78" rx="2" fill="url(#g2)"/>
+        <text x="317" y="135" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188">Thailand</text>
+        <!-- Legend -->
+        <rect x="56" y="148" width="10" height="6" rx="1" fill="#1a5fb4"/>
+        <text x="70" y="154" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188">Infection Rate</text>
+        <rect x="156" y="148" width="10" height="6" rx="1" fill="#0ea5e9"/>
+        <text x="170" y="154" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188">Recovery Rate</text>
+      </svg>
+    </div>
+
+    <!-- Horizontal bar: tool proficiency -->
+    <div class="dv-card">
+      <div class="dv-label">Skills Profile</div>
+      <div class="dv-title">Tool Proficiency Index</div>
+      <svg viewBox="0 0 380 160" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Skill bars -->
+        <!-- Python -->
+        <text x="0" y="22" font-family="JetBrains Mono" font-size="9" fill="#2c3e55">Python</text>
+        <rect x="80" y="11" width="240" height="12" rx="2" fill="#e8f1fc"/>
+        <rect x="80" y="11" width="205" height="12" rx="2" fill="#1a5fb4" opacity="0.85"/>
+        <text x="292" y="22" font-family="JetBrains Mono" font-size="8.5" fill="#1a5fb4">85%</text>
+
+        <!-- SQL -->
+        <text x="0" y="48" font-family="JetBrains Mono" font-size="9" fill="#2c3e55">SQL</text>
+        <rect x="80" y="37" width="240" height="12" rx="2" fill="#e8f1fc"/>
+        <rect x="80" y="37" width="192" height="12" rx="2" fill="#2d74d0" opacity="0.85"/>
+        <text x="280" y="48" font-family="JetBrains Mono" font-size="8.5" fill="#2d74d0">80%</text>
+
+        <!-- Power BI -->
+        <text x="0" y="74" font-family="JetBrains Mono" font-size="9" fill="#2c3e55">Power BI</text>
+        <rect x="80" y="63" width="240" height="12" rx="2" fill="#e8f1fc"/>
+        <rect x="80" y="63" width="216" height="12" rx="2" fill="#0ea5e9" opacity="0.9"/>
+        <text x="304" y="74" font-family="JetBrains Mono" font-size="8.5" fill="#0ea5e9">90%</text>
+
+        <!-- Excel -->
+        <text x="0" y="100" font-family="JetBrains Mono" font-size="9" fill="#2c3e55">Excel</text>
+        <rect x="80" y="89" width="240" height="12" rx="2" fill="#e8f1fc"/>
+        <rect x="80" y="89" width="192" height="12" rx="2" fill="#5b9bd5" opacity="0.9"/>
+        <text x="280" y="100" font-family="JetBrains Mono" font-size="8.5" fill="#5b9bd5">80%</text>
+
+        <!-- Pandas -->
+        <text x="0" y="126" font-family="JetBrains Mono" font-size="9" fill="#2c3e55">Pandas/NumPy</text>
+        <rect x="80" y="115" width="240" height="12" rx="2" fill="#e8f1fc"/>
+        <rect x="80" y="115" width="180" height="12" rx="2" fill="#06b6d4" opacity="0.85"/>
+        <text x="268" y="126" font-family="JetBrains Mono" font-size="8.5" fill="#06b6d4">75%</text>
+
+        <!-- Matplotlib -->
+        <text x="0" y="152" font-family="JetBrains Mono" font-size="9" fill="#2c3e55">Matplotlib</text>
+        <rect x="80" y="141" width="240" height="12" rx="2" fill="#e8f1fc"/>
+        <rect x="80" y="141" width="168" height="12" rx="2" fill="#1a5fb4" opacity="0.6"/>
+        <text x="256" y="152" font-family="JetBrains Mono" font-size="8.5" fill="#2d74d0">70%</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Row 2: 3 mini cards -->
+  <div class="dataviz-grid-3 fade-in">
+
+    <!-- Donut / pie: data split -->
+    <div class="dv-card">
+      <div class="dv-label">Healthcare Dataset</div>
+      <div class="dv-title">Record Category Breakdown</div>
+      <svg viewBox="0 0 200 140" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Donut arcs approximated as stroked circles with dasharray tricks -->
+        <!-- Total = 100, segments:  Patient Outcomes 38, Treatment 32, Clinical Trends 30 -->
+        <circle cx="80" cy="72" r="42" fill="none" stroke="#e8f1fc" stroke-width="18"/>
+        <!-- Segment 1: Patient Outcomes 38% — stroke-dasharray: 38% of circumference=263.8 → 100.2 -->
+        <circle cx="80" cy="72" r="42" fill="none" stroke="#1a5fb4" stroke-width="18"
+          stroke-dasharray="100.2 163.6" stroke-dashoffset="66" transform="rotate(-90 80 72)"/>
+        <!-- Segment 2: Treatment 32% → 84.4 -->
+        <circle cx="80" cy="72" r="42" fill="none" stroke="#0ea5e9" stroke-width="18"
+          stroke-dasharray="84.4 179.4" stroke-dashoffset="-34.2" transform="rotate(-90 80 72)"/>
+        <!-- Segment 3: Clinical 30% → 79.1 -->
+        <circle cx="80" cy="72" r="42" fill="none" stroke="#c2d8f5" stroke-width="18"
+          stroke-dasharray="79.1 184.7" stroke-dashoffset="-118.6" transform="rotate(-90 80 72)"/>
+        <text x="80" y="70" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#1a5fb4" font-weight="500">5K</text>
+        <text x="80" y="82" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188">records</text>
+        <!-- Legend -->
+        <rect x="140" y="40" width="8" height="8" rx="1" fill="#1a5fb4"/>
+        <text x="152" y="48" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188">Outcomes 38%</text>
+        <rect x="140" y="58" width="8" height="8" rx="1" fill="#0ea5e9"/>
+        <text x="152" y="66" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188">Treatment 32%</text>
+        <rect x="140" y="76" width="8" height="8" rx="1" fill="#c2d8f5"/>
+        <text x="152" y="84" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188">Clinical 30%</text>
+      </svg>
+    </div>
+
+    <!-- Scatter plot: age vs recovery -->
+    <div class="dv-card">
+      <div class="dv-label">EDA Insight</div>
+      <div class="dv-title">Age vs Recovery Rate</div>
+      <svg viewBox="0 0 200 140" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <line x1="24" y1="10" x2="24" y2="110" stroke="#c2d8f5" stroke-width="0.5"/>
+        <line x1="24" y1="110" x2="194" y2="110" stroke="#c2d8f5" stroke-width="0.5"/>
+        <!-- scatter dots -->
+        <circle cx="38"  cy="25"  r="3" fill="#1a5fb4" opacity="0.75"/>
+        <circle cx="52"  cy="30"  r="3" fill="#0ea5e9" opacity="0.75"/>
+        <circle cx="62"  cy="22"  r="3" fill="#1a5fb4" opacity="0.75"/>
+        <circle cx="78"  cy="38"  r="3" fill="#0ea5e9" opacity="0.8"/>
+        <circle cx="90"  cy="45"  r="3" fill="#1a5fb4" opacity="0.75"/>
+        <circle cx="104" cy="55"  r="3" fill="#0ea5e9" opacity="0.75"/>
+        <circle cx="115" cy="48"  r="3" fill="#1a5fb4" opacity="0.8"/>
+        <circle cx="128" cy="62"  r="3" fill="#0ea5e9" opacity="0.75"/>
+        <circle cx="140" cy="70"  r="3" fill="#1a5fb4" opacity="0.75"/>
+        <circle cx="154" cy="78"  r="3" fill="#0ea5e9" opacity="0.8"/>
+        <circle cx="165" cy="82"  r="3" fill="#1a5fb4" opacity="0.75"/>
+        <circle cx="178" cy="90"  r="3" fill="#0ea5e9" opacity="0.75"/>
+        <!-- trend line -->
+        <line x1="35" y1="22" x2="180" y2="93" stroke="#1a5fb4" stroke-width="1" stroke-dasharray="4 3" opacity="0.4"/>
+        <!-- axis labels -->
+        <text x="109" y="122" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188">Age →</text>
+        <text x="12" y="60" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" fill="#5a7188" transform="rotate(-90 12 60)">Recovery →</text>
+        <text x="38"  y="122" font-family="JetBrains Mono" font-size="7" fill="#5a7188">20</text>
+        <text x="100" y="122" font-family="JetBrains Mono" font-size="7" fill="#5a7188">45</text>
+        <text x="162" y="122" font-family="JetBrains Mono" font-size="7" fill="#5a7188">70</text>
+      </svg>
+    </div>
+
+    <!-- KPI metrics card -->
+    <div class="dv-card">
+      <div class="dv-label">Dashboard KPIs</div>
+      <div class="dv-title">Key Performance Indicators</div>
+      <div style="display:flex;flex-direction:column;gap:0.7rem;margin-top:0.5rem;">
+        <div style="background:var(--blue-xlt);border:1px solid var(--blue-pale);border-radius:6px;padding:0.7rem 0.85rem;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--ink3);letter-spacing:0.06em;">Avg Recovery Rate</span>
+          <span style="font-family:'Instrument Serif',serif;font-size:1.3rem;color:var(--blue);font-weight:400;">79.6%</span>
+        </div>
+        <div style="background:var(--blue-xlt);border:1px solid var(--blue-pale);border-radius:6px;padding:0.7rem 0.85rem;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--ink3);letter-spacing:0.06em;">Data Accuracy</span>
+          <span style="font-family:'Instrument Serif',serif;font-size:1.3rem;color:var(--accent);font-weight:400;">97.3%</span>
+        </div>
+        <div style="background:var(--blue-xlt);border:1px solid var(--blue-pale);border-radius:6px;padding:0.7rem 0.85rem;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--ink3);letter-spacing:0.06em;">Report Clarity Gain</span>
+          <span style="font-family:'Instrument Serif',serif;font-size:1.3rem;color:var(--blue-mid);font-weight:400;">+40%</span>
+        </div>
+        <div style="background:var(--blue-xlt);border:1px solid var(--blue-pale);border-radius:6px;padding:0.7rem 0.85rem;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--ink3);letter-spacing:0.06em;">COVID Records Processed</span>
+          <span style="font-family:'Instrument Serif',serif;font-size:1.3rem;color:var(--blue);font-weight:400;">50,000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-header fade-in">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="exp-card fade-in">
+    <div class="exp-meta">
+      <div class="exp-period">Jun – Aug 2024</div>
+      <div class="exp-company">NSDC Yuva Intern<br>Healthcare Analytics</div>
+    </div>
+    <div>
+      <div class="exp-role">Data Analyst Intern</div>
+      <ul class="exp-bullets">
+        <li>Collected, cleaned, and structured <strong>5,000+ healthcare records</strong> involving patient outcomes, treatment efficacy, and clinical trends — ensuring analysis-readiness.</li>
+        <li>Performed EDA using <strong>Python (Pandas, NumPy)</strong> to identify patterns and KPIs affecting treatment effectiveness and patient recovery rates.</li>
+        <li>Built interactive dashboards in <strong>Power BI and Matplotlib</strong>, improving reporting clarity for non-technical stakeholders by 40%.</li>
+        <li>Collaborated cross-functionally with clinical and management teams to align data insights with operational goals.</li>
+      </ul>
+      <div class="metric-row">
+        <span class="metric-pill">Python · EDA</span>
+        <span class="metric-pill">Power BI</span>
+        <span class="metric-pill">Healthcare Analytics</span>
+        <span class="metric-pill">Stakeholder Reporting</span>
+      </div>
+    </div>
+  </div>
+  <div class="exp-card fade-in">
+    <div class="exp-meta">
+      <div class="exp-period">2024</div>
+      <div class="exp-company">JECRC University</div>
+    </div>
+    <div>
+      <div class="exp-role">Event Coordinator &amp; Volunteer</div>
+      <ul class="exp-bullets">
+        <li>Coordinated logistics and managed registrations for a <strong>BGMI Esports Tournament</strong> with 100+ participants.</li>
+        <li>Demonstrated team collaboration and stakeholder communication under time-sensitive conditions.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-header fade-in">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid fade-in">
+    <div class="project-card">
+      <div class="project-num">001 — Data Analysis</div>
+      <div class="project-title">COVID-19 Data Analysis</div>
+      <p class="project-desc">Analyzed a 50,000-record Asian COVID-19 dataset uncovering infection trends, recovery rates, and mortality patterns. Built interactive Power BI dashboards translating pandemic data into actionable public health insights.</p>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">Excel</span>
+        <span class="tag">EDA</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">002 — Web Development</div>
+      <div class="project-title">E-Commerce Platform</div>
+      <p class="project-desc">Designed a fully responsive e-commerce website with dynamic product listings, cart management, and real-time quantity updates using modular JavaScript. Cross-tested on Chrome, Firefox, and Edge.</p>
+      <div class="project-tags">
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Responsive UI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs" id="certs">
+  <div class="section-header fade-in">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="certs-row fade-in">
+    <div class="cert-item">
+      <div class="cert-icon">G</div>
+      <div>
+        <div class="cert-name">Introduction to Data Analytics</div>
+        <div class="cert-issuer">Google Career Certificates</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">G</div>
+      <div>
+        <div class="cert-name">Introduction to Business Analysis</div>
+        <div class="cert-issuer">Google Career Certificates</div>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">✦</div>
+      <div>
+        <div class="cert-name">BCA — Computer Applications</div>
+        <div class="cert-issuer">JECRC University · 2023–2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="fade-in">
+    <h2 class="contact-headline">Let's work<br><em>together.</em></h2>
+    <p class="contact-sub">Open to data analyst roles, internships, and freelance projects. I bring rigorous analytical thinking and a drive to turn data into decisions.</p>
+  </div>
+  <div class="contact-links fade-in">
+    <a href="mailto:vidits507@gmail.com" class="contact-link">
+      <div><div class="contact-link-label">Email</div><div class="contact-link-val">vidits507@gmail.com</div></div>
+      <span class="contact-link-arrow">→</span>
+    </a>
+    <a href="https://linkedin.com/in/viditsingh" target="_blank" class="contact-link">
+      <div><div class="contact-link-label">LinkedIn</div><div class="contact-link-val">linkedin.com/in/viditsingh</div></div>
+      <span class="contact-link-arrow">→</span>
+    </a>
+    <a href="https://github.com/viditsingh" target="_blank" class="contact-link">
+      <div><div class="contact-link-label">GitHub</div><div class="contact-link-val">github.com/viditsingh</div></div>
+      <span class="contact-link-arrow">→</span>
+    </a>
+    <a href="tel:+919664051291" class="contact-link">
+      <div><div class="contact-link-label">Phone</div><div class="contact-link-val">+91 96640 51291</div></div>
+      <span class="contact-link-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Vidit Singh — Data Analyst</p>
+  <p>Jaipur, Rajasthan, India</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
